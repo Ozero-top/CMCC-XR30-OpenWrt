@@ -1,0 +1,19 @@
+# 预编译二进制与 geo 数据（121 MB）不入库
+# 从 PassWall 官方 .run 包解出后放到对应位置即可：
+#   usr/bin/{xray,sing-box,chinadns-ng,microsocks,dns2socks,ipt2socks,tcping,geoview}
+#   usr/share/v2ray/{geoip.dat,geosite.dat}
+diy/package/custom/zerowrt-passwall/files/usr/bin/*
+diy/package/custom/zerowrt-passwall/files/usr/share/v2ray/*.dat
+diy/package/custom/zerowrt-passwall/files/usr/share/passwall/rules/*
+
+# 主题自带截图（上游仓库已有）
+diy/package/custom/luci-theme-argon/Screenshots/
+
+# 固件镜像走 Release，不入库
+*.bin
+*.itb
+*.img
+
+# 系统垃圾
+Thumbs.db
+.DS_Store

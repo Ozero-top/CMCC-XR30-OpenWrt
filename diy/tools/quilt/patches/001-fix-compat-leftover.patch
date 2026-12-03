@@ -1,0 +1,16 @@
+--- a/Makefile.in
++++ b/Makefile.in
+@@ -284,10 +284,10 @@
+ Makefile : Makefile.in configure
+ 	@touch $@
+ 
+-compat_leftover := $(filter-out $(COMPAT),$(shell $(FIND) compat -type f -perm -0100))
++compat_leftover := $(filter-out $(COMPAT),$(shell $(FIND) compat -type f -perm -0100 ! -name '*.in'))
+ 
+ .PHONY :: compat
+ compat :: $(COMPAT)
+-	$(if $(compat_leftover),rm -f $(compat_leftover))
++	$(if $(compat_leftover),rm -f $(compat_leftover))
+ 
+ # VIRTUAL_SYMLINKS creates a shell script that operates similar to
+ # a symbolic link.  It is used to workaround the way make treats

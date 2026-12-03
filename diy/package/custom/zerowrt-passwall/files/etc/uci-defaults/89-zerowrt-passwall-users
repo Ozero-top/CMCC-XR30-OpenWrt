@@ -1,0 +1,6 @@
+#!/bin/sh
+[ -d /etc ] || exit 0
+grep -q '^sing-box:' /etc/group 2>/dev/null || echo 'sing-box:x:5566:' >> /etc/group
+grep -q '^sing-box:' /etc/passwd 2>/dev/null || \
+	echo 'sing-box:x:5566:5566:sing-box:/var/run/sing-box:/bin/false' >> /etc/passwd
+exit 0

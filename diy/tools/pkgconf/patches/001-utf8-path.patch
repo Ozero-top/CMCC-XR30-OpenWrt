@@ -1,0 +1,35 @@
+--- a/libpkgconf/fragment.c
++++ b/libpkgconf/fragment.c
+@@ -485,19 +485,19 @@
+ 
+ 	for (; *src; src++)
+ 	{
+-		if (((*src < ' ') ||
+-		    (*src >= (' ' + (frag->children.head != NULL ? 1 : 0)) && *src < '$') ||
+-		    (*src > '$' && *src < '(') ||
+-		    (*src > ')' && *src < '+') ||
+-		    (*src > ':' && *src < '=') ||
+-		    (*src > '=' && *src < '@') ||
+-		    (*src > 'Z' && *src < '\\') ||
++		if ((((unsigned char)*src < ' ') ||
++		    ((unsigned char)*src >= (' ' + (frag->children.head != NULL ? 1 : 0)) && (unsigned char)*src < '$') ||
++		    ((unsigned char)*src > '$' && (unsigned char)*src < '(') ||
++		    ((unsigned char)*src > ')' && (unsigned char)*src < '+') ||
++		    ((unsigned char)*src > ':' && (unsigned char)*src < '=') ||
++		    ((unsigned char)*src > '=' && (unsigned char)*src < '@') ||
++		    ((unsigned char)*src > 'Z' && (unsigned char)*src < '\\') ||
+ #ifndef _WIN32
+-		    (*src == '\\') ||
++		    ((unsigned char)*src == '\\') ||
+ #endif
+-		    (*src > '\\' && *src < '^') ||
+-		    (*src == '`') ||
+-		    (*src > 'z' && *src < '~') ||
+-		    (*src > '~')))
++		    ((unsigned char)*src > '\\' && (unsigned char)*src < '^') ||
++		    ((unsigned char)*src == '`') ||
++		    ((unsigned char)*src > 'z' && (unsigned char)*src < '~') ||
++		    ((unsigned char)*src > '~' && (unsigned char)*src < 0x80)))
+ 			*dst++ = '\\';
+ 
+ 		*dst++ = *src;
