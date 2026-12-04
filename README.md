@@ -17,7 +17,7 @@
 |---|---|---|---|
 | `...-cmcc_xr30-squashfs-sysupgrade.bin` | 48.9 MiB (51,230,978 B) | `5619716f30000ec643919b99bb751fc5` | 已运行 OpenWrt / ImmortalWrt 时升级（**推荐**） |
 | `...-cmcc_xr30-squashfs-factory.bin` | 51.4 MiB (53,870,592 B) | `dea00d6a6941c3054441e795788f46ef` | 原厂固件首次刷入（U-Boot / TFTP） |
-| `...-cmcc_xr30-initramfs-kernel.bin` | 39.2 MiB (41,078,540 B) | `69b78f6a04240721e463ffeb7149a104` | 内存运行，用于救砖 / 验证 |
+| `...-cmcc_xr30-initramfs-kernel.bin` | 39.2 MiB (41,083,584 B) | `718dc104517cfe5ad08f1d47e5406e21` | 内存运行，用于救砖 / 验证 |
 
 > 刷机有风险。建议先备份原厂固件与 `factory` 分区（ART/校准数据），并确认具备 TTL 串口救砖条件。
 
