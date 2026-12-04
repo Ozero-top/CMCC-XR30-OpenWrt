@@ -9,8 +9,10 @@ acl_file="/usr/share/rpcd/acl.d/luci-app-${CONFIG}.json"
 acl_md5_before=$(md5sum "$acl_file" 2>/dev/null | awk '{print $1}')
 
 if [ "$manager" = apk ]; then
-	extra=""
-	[ "$force" = 1 ] && extra="--force-reinstall --force-overwrite"
+	# ZeroWrt: files are owned by the zerowrt-passwall bundle, so the
+	# official packages must be allowed to overwrite them.
+	extra="--force-overwrite"
+	[ "$force" = 1 ] && extra="$extra --force-reinstall"
 	apk add --allow-untrusted $extra "$dir/luci-app-${CONFIG}.apk" "$dir/luci-i18n-${CONFIG}-zh-cn.apk"
 	result=$?
 else

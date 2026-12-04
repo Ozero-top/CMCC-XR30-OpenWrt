@@ -109,6 +109,8 @@ UBI 卷：
 | 界面 | 客户端 `passwall.lua` + 服务端 `passwall_server`，含中文语言包 `passwall.zh-cn.lmo` |
 
 > 以上二进制、geo 数据与 LuCI 界面都打包在 `zerowrt-passwall` 这一个 apk 内，**不会**在 `apk list` 里显示为独立包名。
+>
+> 元包已用 `PROVIDES` 声明这些组件名（`xray-core`、`sing-box`、`chinadns-ng`、`microsocks` 等），因此 PassWall 页面「版本」能正确识别本地 `26.12.1`；后续按官方 apk 在线更新时依赖可被满足，更新脚本也带 `--force-overwrite` 覆盖本包文件。
 
 **依赖已一并满足**：
 

@@ -18,6 +18,7 @@ define Package/zerowrt-passwall
 	+kmod-tun +kmod-inet-diag +kmod-netlink-diag \
 	+kmod-nft-tproxy +kmod-nft-socket +kmod-nf-tproxy \
 	+ca-bundle +lua +luci-compat +luci-lib-jsonc +luci-lua-runtime
+  PROVIDES:=chinadns-ng dns2socks ipt2socks microsocks sing-box xray-core geoview tcping v2ray-geoip v2ray-geosite
 endef
 
 define Package/zerowrt-passwall/description

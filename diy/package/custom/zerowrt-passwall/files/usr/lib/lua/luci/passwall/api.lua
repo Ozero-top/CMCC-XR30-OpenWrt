@@ -1587,6 +1587,10 @@ function get_version()
 		if not version or version == "" then
 			version = sys.exec("apk list luci-app-passwall 2>/dev/null | awk '/installed/ {print $1}' | cut -d'-' -f4-")
 		end
+		if (version or ""):match("^%s*$") then
+			-- ZeroWrt: PassWall is preinstalled as the zerowrt-passwall bundle
+			version = sys.exec("apk list zerowrt-passwall 2>/dev/null | awk '/installed/ {print $1}' | cut -d'-' -f3-")
+		end
 		version = (version or ""):match("^%s*(.-)%s*$")
 		if version ~= "" then
 			fs.writefile(version_file, version)
