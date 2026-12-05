@@ -1,0 +1,6 @@
+config zram 'global'
+	option enabled '1'
+	option size_mb '256'
+	option comp_algorithm 'lzo'
+	option num_devices '1'
+	option priority '100'

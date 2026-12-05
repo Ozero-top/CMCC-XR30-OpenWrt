@@ -15,9 +15,9 @@
 
 | 文件 | 大小 | MD5 | 用途 |
 |---|---|---|---|
-| `...-cmcc_xr30-squashfs-sysupgrade.bin` | 48.9 MiB (51,230,978 B) | `5619716f30000ec643919b99bb751fc5` | 已运行 OpenWrt / ImmortalWrt 时升级（**推荐**） |
-| `...-cmcc_xr30-squashfs-factory.bin` | 51.4 MiB (53,870,592 B) | `dea00d6a6941c3054441e795788f46ef` | 原厂固件首次刷入（U-Boot / TFTP） |
-| `...-cmcc_xr30-initramfs-kernel.bin` | 39.2 MiB (41,083,584 B) | `718dc104517cfe5ad08f1d47e5406e21` | 内存运行，用于救砖 / 验证 |
+| `...-cmcc_xr30-squashfs-sysupgrade.bin` | 48.9 MiB (51,241,218 B) | `7a31dec4f560bc78f1d5d17ad11278d3` | 已运行 OpenWrt / ImmortalWrt 时升级（**推荐**） |
+| `...-cmcc_xr30-squashfs-factory.bin` | 51.4 MiB (53,870,592 B) | `48cf69d16a3cd439a04d8e51c495324a` | 原厂固件首次刷入（U-Boot / TFTP） |
+| `...-cmcc_xr30-initramfs-kernel.bin` | 39.2 MiB (41,095,696 B) | `7344c98f63f565551a8a61f8099b0e98` | 内存运行，用于救砖 / 验证 |
 
 > 刷机有风险。建议先备份原厂固件与 `factory` 分区（ART/校准数据），并确认具备 TTL 串口救砖条件。
 
@@ -139,7 +139,23 @@ UBI 卷：
 - WAN6 默认 `dhcpv6`，支持 PD 前缀下发
 - PassWall 的 IPv6 透明代理默认**关闭**（`ipv6_tproxy=0`），需在「基本设置 → 转发规则」中勾选开启
 
-### 7. 其他
+### 7. 系统级调优（v25.12-r2 新增）
+
+针对 MT7981B 双核 A53 + 512MB 内存的硬件特点做的性能优化：
+
+| 优化项 | 文件 / 配置 | 说明 |
+|---|---|---|
+| socket buffer | `files/etc/sysctl.d/99-zerowrt.conf` | `rmem_max/wmem_max` 提到 8 MB（默认 208 KB），千兆单连接吞吐显著提升 |
+| TCP 优化 | 同上 | BBR、`tcp_fastopen=3`、`tcp_mtu_probing=1`、`tcp_tw_reuse=1`、`netdev_max_backlog=4096` |
+| conntrack | 同上 | `nf_conntrack_max=65536`，UDP timeout 调优，减少 NAT 表满导致的丢包 |
+| 内存 | 同上 | `vm.min_free_kbytes=8192`、`vfs_cache_pressure=50`、`swappiness=10` |
+| IRQ 亲和 | `files/etc/hotplug.d/net/99-zerowrt-affinity` | eth0/eth1 中断绑到 CPU1，Wi-Fi 留给 CPU0，避免单核打满 |
+| RPS | 同上 | br-lan/eth1 RX 队列双核负载，rps_flow_cnt=4096 |
+| zram swap | `kmod-zram` + `zram-swap` | 256 MB LZO 压缩内存盘作为 OOM 兜底，等效 ~512 MB 可用 |
+| DNS 缓存 | `files/etc/dnsmasq.d/99-zerowrt-cache.conf` | `cache-size=10000`、`min-cache-ttl=300`、`all-servers`、`dns-forward-max=300` |
+| Wi-Fi 信道 | `base-files/etc/uci-defaults/90-zerowrt-wifi` | 2.4G 固定 6、5G 固定 149（国内非 DFS 高段，干扰最少） |
+
+### 8. 其他
 
 - `zerowrt-tcpcc` 服务确保重启后拥塞控制算法不被重置为 `cubic`
 - 登录横幅（`/etc/banner`）显示设备型号与 LuCI 地址

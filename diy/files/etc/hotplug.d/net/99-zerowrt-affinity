@@ -1,0 +1,32 @@
+#!/bin/sh
+# ZeroWrt: MT7981B 双核 IRQ/RPS 优化
+#  - eth0 (SoC<->MT7531 内部链路) / eth1 (WAN) 中断绑到 CPU1
+#  - Wi-Fi (PCIe/内置) 留给 CPU0
+#  - LAN 接口 RX 队列 RPS 绑到双核
+# 在 interface up 时触发，只处理 eth* 接口
+
+[ "$ACTION" = "ifup" ] || exit 0
+
+case "$INTERFACE" in
+	lan|wan|wan6) ;;
+	*) exit 0 ;;
+esac
+
+# 把 eth0/eth1 的 IRQ 绑到 CPU1（mask=2）
+for dev in eth0 eth1; do
+	for irq in $(grep -E "[[:space:]]$dev\$" /proc/interrupts | awk -F: '{print $1}' | tr -d ' '); do
+		[ -n "$irq" ] && echo 2 > /proc/irq/$irq/smp_affinity 2>/dev/null
+	done
+done
+
+# RPS: br-lan / eth1 的 RX 队列用双核（mask=3）
+for ifc in br-lan eth1; do
+	if [ -d "/sys/class/net/$ifc/queues" ]; then
+		for q in /sys/class/net/$ifc/queues/rx-*; do
+			[ -e "$q/rps_cpus" ] && echo 3 > "$q/rps_cpus" 2>/dev/null
+			[ -e "$q/rps_flow_cnt" ] && echo 4096 > "$q/rps_flow_cnt" 2>/dev/null
+		done
+	fi
+done
+
+exit 0

@@ -14,11 +14,12 @@
 # 2.4G：HE20 抗干扰，关闭 802.11b 低速率（提升空口效率）
 uci -q set wireless.radio0.htmode='HE20'
 uci -q set wireless.radio0.legacy_rates='0'
+uci -q set wireless.radio0.channel='6'
 
-# 5G：HE80 固定 36 信道（非 DFS 低段），关闭低速率
+# 5G：HE80 固定 149 信道（国内非 DFS 高段，干扰少），关闭低速率
 if [ "$(uci -q get wireless.radio1)" = "wifi-device" ]; then
 	uci -q set wireless.radio1.htmode='HE80'
-	uci -q set wireless.radio1.channel='36'
+	uci -q set wireless.radio1.channel='149'
 	uci -q set wireless.radio1.legacy_rates='0'
 fi
 
