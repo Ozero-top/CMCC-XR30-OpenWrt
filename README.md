@@ -10,9 +10,9 @@
 
 本固件提供三种镜像，按使用场景选择：
 
-- **sysupgrade**：48.9 MiB，MD5 `7a31dec4f560bc78f1d5d17ad11278d3`。已运行 OpenWrt / ImmortalWrt 时在线升级使用，**推荐**。
-- **factory**：51.4 MiB，MD5 `48cf69d16a3cd439a04d8e51c495324a`。原厂固件首次刷入，需通过 U-Boot / TFTP。
-- **initramfs-kernel**：39.2 MiB，MD5 `7344c98f63f565551a8a61f8099b0e98`。内存运行，不写闪存，用于救砖或临时验证。
+- **sysupgrade**：48.9 MiB，MD5 `6ef91e535f0f25c4aab89ce7d3b8f8c5`。已运行 OpenWrt / ImmortalWrt 时在线升级使用，**推荐**。
+- **factory**：51.4 MiB，MD5 `3643c16f0552dfa1563b3862eaa49186`。原厂固件首次刷入，需通过 U-Boot / TFTP。
+- **initramfs-kernel**：39.2 MiB，MD5 `cc3c5af16370815597a344557f13ccbe`。内存运行，不写闪存，用于救砖或临时验证。
 
 刷机有风险。建议先备份原厂固件与 `factory` 分区（无线校准数据），并确认具备 TTL 串口救砖条件。
 
