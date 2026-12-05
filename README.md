@@ -1,6 +1,6 @@
 # ZeroWrt for CMCC XR30
 
-基于 **OpenWrt 25.12-SNAPSHOT**（Linux 6.12.118）为 **中国移动 CMCC XR30**（MT7981B）定制的固件。
+**ZeroWrt 25.12-SNAPSHOT**：基于 OpenWrt 官方主线 25.12-SNAPSHOT（Linux 6.12.118）为 **中国移动 CMCC XR30**（MT7981B）定制的固件。
 
 管理地址 <http://10.0.0.1>，默认密码 `password`（LuCI 登录与无线初始密码相同，请首次登录后立即修改），主机名 `ZeroWrt`，默认 SSID `ZeroWrt_2.4G` / `ZeroWrt_5G`（WPA2-PSK）。
 
