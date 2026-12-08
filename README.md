@@ -10,9 +10,9 @@
 
 本固件提供三种镜像，按使用场景选择：
 
-- **sysupgrade**：48.9 MiB，MD5 `6ef91e535f0f25c4aab89ce7d3b8f8c5`。已运行 OpenWrt / ImmortalWrt 时在线升级使用，**推荐**。
-- **factory**：51.4 MiB，MD5 `3643c16f0552dfa1563b3862eaa49186`。原厂固件首次刷入，需通过 U-Boot / TFTP。
-- **initramfs-kernel**：39.2 MiB，MD5 `cc3c5af16370815597a344557f13ccbe`。内存运行，不写闪存，用于救砖或临时验证。
+- **sysupgrade**：48.9 MiB，MD5 `ea7577bbe311f06608aed99b5e87899a`。已运行 OpenWrt / ImmortalWrt 时在线升级使用，**推荐**。
+- **factory**：51.5 MiB，MD5 `5536784534742e8ce2bd04d5d8f66f17`。原厂固件首次刷入，需通过 U-Boot / TFTP。
+- **initramfs-kernel**：39.3 MiB，MD5 `47beb3b58fb0f81016ca455568b0a45f`。内存运行，不写闪存，用于救砖或临时验证。
 
 刷机有风险。建议先备份原厂固件与 `factory` 分区（无线校准数据），并确认具备 TTL 串口救砖条件。
 
@@ -38,7 +38,7 @@
 
 **PassWall 26.12.1（已预置）**：内置 xray、sing-box、chinadns-ng、microsocks、dns2socks、ipt2socks、tcping、geoview，附 geoip.dat、geosite.dat、chnroute、gfwlist 与中文语言包。客户端「启用」默认关闭，请先添加节点再开启。未内置的组件（hysteria、naiveproxy、shadowsocks-rust、haproxy 等）可按需在线安装。
 
-**存储与工具**：内置 diskman、partexp、filemanager、ttyd、upnp 等 LuCI 应用；支持 ext4、f2fs、btrfs、exFAT、NTFS3、vfat、ntfs-3g 文件系统。
+**存储与工具**：内置 diskman、partexp、filemanager、ttyd、upnp 等 LuCI 应用，预置 unzip 与 curl 命令行工具；支持 ext4、f2fs、btrfs、exFAT、NTFS3、vfat、ntfs-3g 文件系统。
 
 **无线**：2.4G 默认信道 6（HE20），5G 默认信道 149（HE80）。
 
